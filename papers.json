@@ -73,14 +73,14 @@
       "does": "writes a note for every interaction, links it to related notes, and rewrites older notes when newer ones change their meaning.",
       "result": "with gpt-4o-mini on 389 LoCoMo questions, F1 is 40.3 with this memory and 32.9 with the whole conversation in the prompt. The difference is +7.3, with a 95% interval from +4.6 to +10.0. The memory read 1.7 times as many tokens as the whole conversation.",
       "model": "measured with gpt-4o-mini, a model that the paper uses too. The paper does not give its version. Its other models, such as GPT-4o, Qwen2.5 and Llama 3.2, were not run here. How capable the model is can affect the scores.",
-      "mismatch": "the paper's main claim is that the memory answers accurately while reading little. Here it reads 28,181 tokens per question, against 2,520 in the paper. Cut down to 3,476 tokens, it scores 31.0 against the paper's 39.1. The cause is not known. Its scores on questions without an answer cannot be compared with the paper's, which were scored the opposite way."
+      "mismatch": "the paper's main claim is that the memory answers accurately while reading little. Here it reads 28,181 tokens per question, against 2,520 in the paper. Cut down to 3,476 tokens, it scores 31.0 against the paper's 39.1. With the same number of retrieved notes, 10, the authors' code scores 30.6. The cause is not known. Its scores on questions without an answer cannot be compared with the paper's, which were scored the opposite way."
      },
      "ko": {
       "gap": "주된 주장이 나오지 않음. 논문보다 토큰을 11배 읽음",
       "does": "대화가 들어올 때마다 노트를 만들어 관련 있는 노트와 연결합니다. 새 노트 때문에 기존 노트의 의미가 달라지면 기존 노트도 수정합니다.",
       "result": "LoCoMo 389문항을 gpt-4o-mini로 측정했습니다. F1은 이 메모리를 썼을 때 40.3, 대화 전체를 프롬프트에 넣었을 때 32.9입니다. 차이는 +7.3이고 95% 구간은 +4.6 ~ +10.0입니다. 읽은 토큰은 대화 전체의 1.7배입니다.",
       "model": "gpt-4o-mini로 측정했습니다. 논문도 쓴 모델이지만, 논문은 세부 버전을 밝히지 않습니다. GPT-4o, Qwen2.5, Llama 3.2 같은 논문의 다른 모델로는 실행하지 않았습니다. 모델의 능력에 따라 점수가 달라질 수 있습니다.",
-      "mismatch": "논문의 주된 주장은 적게 읽고도 정확하게 답한다는 것입니다. 여기서는 문항당 28,181토큰을 읽었고, 논문은 2,520토큰입니다. 3,476토큰으로 줄이면 31.0점으로 논문의 39.1점에 못 미칩니다. 원인은 모릅니다. 답이 없는 문항은 논문과 채점 기준이 반대라 점수를 비교할 수 없습니다."
+      "mismatch": "논문의 주된 주장은 적게 읽고도 정확하게 답한다는 것입니다. 여기서는 문항당 28,181토큰을 읽었고, 논문은 2,520토큰입니다. 3,476토큰으로 줄이면 31.0점으로 논문의 39.1점에 못 미칩니다. 저자 코드도 검색하는 노트를 똑같이 10개로 하면 30.6점입니다. 원인은 모릅니다. 답이 없는 문항은 논문과 채점 기준이 반대라 점수를 비교할 수 없습니다."
      }
     }
    ]
