@@ -36,6 +36,7 @@ I started this for my own study, but I hope it also helps others who read the sa
 | Code | Paper | Baseline → this code | Authors' score | Our model | What did not match |
 |---|---|---|---|---|---|
 | **[hindsight-rebuilt](https://github.com/tryumanshow/hindsight-rebuilt)** | [Hindsight is 20/20](https://arxiv.org/abs/2512.12818) | accuracy (%)<br>93.8&nbsp;→&nbsp;**88.9** | 87.7 | Claude Haiku 5.5 | Paper's setting not run; scores below full conversation |
+| **[amem-rebuilt](https://github.com/tryumanshow/amem-rebuilt)** | [A-MEM](https://arxiv.org/abs/2502.12110) | F1<br>32.9&nbsp;→&nbsp;**40.3** | 35.5 | gpt-4o-mini | Main claim did not show: reads 11 times the paper's tokens |
 
 <details>
 <summary>More about hindsight-rebuilt</summary>
@@ -45,6 +46,17 @@ I started this for my own study, but I hope it also helps others who read the sa
 > - **Result:** the paper's own setting (LongMemEval, GPT-OSS) was not run. On one short LoCoMo conversation with Claude Haiku 5.5, memory scores 88.9 and the whole conversation scores 93.8. The difference is -4.9, with a 95% interval from -11.9 to +2.0 on 81 questions.
 > - **Model:** measured and graded with Claude Haiku 5.5. The paper uses GPT-OSS-20B, GPT-OSS-120B and Gemini-3 Pro, with GPT-OSS-120B as the judge. None of these was run here. GPT-OSS can be used through a server that speaks the OpenAI API, but this was tested only against a stand-in server. Gemini is not supported. How capable the model is, and which model grades, can affect the scores.
 > - **What did not match:** the paper reports a gain of 44.6 points over the whole conversation on LongMemEval. This repository has no LongMemEval score for the memory. On the shorter conversation, the memory shows no gain. The authors' code scores 87.7 on the same questions.
+
+</details>
+
+<details>
+<summary>More about amem-rebuilt</summary>
+
+> - **Paper:** A-MEM: Agentic Memory for LLM Agents ([arXiv 2502.12110](https://arxiv.org/abs/2502.12110)).
+> - **What it does:** writes a note for every interaction, links it to related notes, and rewrites older notes when newer ones change their meaning.
+> - **Result:** with gpt-4o-mini on 389 LoCoMo questions, F1 is 40.3 with this memory and 32.9 with the whole conversation in the prompt. The difference is +7.3, with a 95% interval from +4.6 to +10.0. The memory read 1.7 times as many tokens as the whole conversation.
+> - **Model:** measured with gpt-4o-mini, a model that the paper uses too. The paper does not give its version. Its other models, such as GPT-4o, Qwen2.5 and Llama 3.2, were not run here. How capable the model is can affect the scores.
+> - **What did not match:** the paper's main claim is that the memory answers accurately while reading little. Here it reads 28,181 tokens per question, against 2,520 in the paper. Cut down to 3,476 tokens, it scores 31.0 against the paper's 39.1. On questions without an answer it scores 35.2 against 50.0. The cause is not known.
 
 </details>
 
