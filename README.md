@@ -56,7 +56,7 @@ I started this for my own study, but I hope it also helps others who read the sa
 > - **What it does:** writes a note for every interaction, links it to related notes, and rewrites older notes when newer ones change their meaning.
 > - **Result:** with gpt-4o-mini on 389 LoCoMo questions, F1 is 40.3 with this memory and 32.9 with the whole conversation in the prompt. The difference is +7.3, with a 95% interval from +4.6 to +10.0. The memory read 1.7 times as many tokens as the whole conversation.
 > - **Model:** measured with gpt-4o-mini, a model that the paper uses too. The paper does not give its version. Its other models, such as GPT-4o, Qwen2.5 and Llama 3.2, were not run here. How capable the model is can affect the scores.
-> - **What did not match:** the paper's main claim is that the memory answers accurately while reading little. Here it reads 28,181 tokens per question, against 2,520 in the paper. Cut down to 3,476 tokens, it scores 31.0 against the paper's 39.1. On questions without an answer it scores 35.2 against 50.0. The cause is not known.
+> - **What did not match:** the paper's main claim is that the memory answers accurately while reading little. Here it reads 28,181 tokens per question, against 2,520 in the paper. Cut down to 3,476 tokens, it scores 31.0 against the paper's 39.1. The cause is not known. Its scores on questions without an answer cannot be compared with the paper's, which were scored the opposite way.
 
 </details>
 
