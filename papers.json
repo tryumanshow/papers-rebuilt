@@ -1,0 +1,64 @@
+{
+ "topics": [
+  {
+   "name": "Retrieval for language models",
+   "papers": [
+    {
+     "repository": "grounded-bridge-rebuilt",
+     "title": "Reranking Misses the Bridge: Diagnosing Multi-Hop RAG Failures with Grounded-Bridge Reranking",
+     "short_title": "Reranking Misses the Bridge",
+     "arxiv": "2612.06892",
+     "metric": "recall@5",
+     "before": "0.709",
+     "after": "0.821",
+     "authors_code": "0.823",
+     "model": "Claude Haiku 5.5",
+     "en": {
+      "gap": "Below two other rerankers on 1 of 3 datasets",
+      "does": "picks the passages needed to answer a multi-hop question, including those the question never names.",
+      "result": "+0.112 over the retriever alone with Claude Haiku 5.5 (95% interval +0.098 to +0.126, 897 questions).",
+      "model": "measured with Claude Haiku 5.5. The paper uses Qwen2.5-14B-Instruct-AWQ, which was not run here. How capable the model is can affect the scores.",
+      "mismatch": "in recall@5, the paper's method beats every other reranker on all of its multi-hop datasets. This implementation scores lower than two other rerankers, RankGPT (-0.8 points) and SetR (-0.6), on 2WikiMultiHopQA. Of the 12 numbers of the paper that were measured, 5 came out within the tolerance of 2.5 or 3.5 points. It is not clear whether the entity lookup, the second stage of the method, brings a gain."
+     },
+     "ko": {
+      "gap": "데이터셋 3개 중 1개에서 다른 재정렬 방법 2개보다 낮음",
+      "does": "여러 단계를 거쳐야 답할 수 있는 질문에 필요한 문단을 고릅니다. 질문에 이름이 나오지 않는 문단도 찾아냅니다.",
+      "result": "Claude Haiku 5.5로 측정했을 때 검색기만 쓴 것보다 +0.112 높습니다. 질문 897개로 측정했고, 95% 구간은 +0.098 ~ +0.126입니다.",
+      "model": "Claude Haiku 5.5로 측정했습니다. 논문에서 사용한 모델은 Qwen2.5-14B-Instruct-AWQ이고, 이 모델로는 실행하지 않았습니다. 모델의 능력에 따라 점수가 달라질 수 있습니다.",
+      "mismatch": "논문에서는 multi-hop 데이터셋 모두에서 recall@5가 다른 재정렬 방법보다 높았지만, 여기서는 2WikiMultiHopQA에서 졌습니다. 점수가 다른 재정렬 방법인 RankGPT보다 0.8점, SetR보다 0.6점 낮습니다. 측정한 논문의 수치 12개 가운데 허용 오차(2.5점 또는 3.5점) 안에 든 것은 5개입니다. 이 방법의 둘째 단계인 이름 찾기의 효과는 뚜렷하지 않습니다."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Memory for language model agents",
+   "papers": [
+    {
+     "repository": "hindsight-rebuilt",
+     "title": "Hindsight is 20/20: Building Agent Memory that Retains, Recalls, and Reflects",
+     "short_title": "Hindsight is 20/20",
+     "arxiv": "2512.12818",
+     "metric": "accuracy (%)",
+     "before": "93.8",
+     "after": "88.9",
+     "authors_code": "87.7",
+     "model": "Claude Haiku 5.5",
+     "en": {
+      "gap": "Paper's setting not run; scores below full conversation",
+      "does": "stores what an agent was told separately from what it believes, and uses both to answer.",
+      "result": "the paper's own setting (LongMemEval, GPT-OSS) was not run. On one short LoCoMo conversation with Claude Haiku 5.5, memory scores 88.9 and the whole conversation scores 93.8. The difference is -4.9, with a 95% interval from -11.9 to +2.0 on 81 questions.",
+      "model": "measured and graded with Claude Haiku 5.5. The paper uses GPT-OSS-20B, GPT-OSS-120B and Gemini-3 Pro, with GPT-OSS-120B as the judge. None of these was run here. GPT-OSS can be used through a server that speaks the OpenAI API, but this was tested only against a stand-in server. Gemini is not supported. How capable the model is, and which model grades, can affect the scores.",
+      "mismatch": "the paper reports a gain of 44.6 points over the whole conversation on LongMemEval. This repository has no LongMemEval score for the memory. On the shorter conversation, the memory shows no gain. The authors' code scores 87.7 on the same questions."
+     },
+     "ko": {
+      "gap": "논문의 조건은 실행하지 못함. 대화 전체를 넣었을 때보다 낮음",
+      "does": "에이전트가 들은 내용과 스스로 믿는 내용을 따로 저장하고 답변할 때는 둘을 함께 사용합니다.",
+      "result": "논문의 조건(LongMemEval, GPT-OSS)으로는 실행하지 못했습니다. 대신 짧은 LoCoMo 대화 하나를 Claude Haiku 5.5로 측정했습니다. 점수는 메모리를 썼을 때 88.9, 대화 전체를 프롬프트에 넣었을 때 93.8입니다. 차이는 -4.9이고 95% 구간은 -11.9 ~ +2.0입니다. 질문은 81개입니다.",
+      "model": "측정과 채점에 모두 Claude Haiku 5.5를 썼습니다. 논문에서 사용한 모델은 GPT-OSS-20B, GPT-OSS-120B, Gemini-3 Pro이고, 채점은 GPT-OSS-120B가 했습니다. 논문의 모델로는 실행하지 않았습니다. GPT-OSS는 OpenAI API 형식을 쓰는 서버에 연결해서 쓸 수 있지만, 모델을 흉내 낸 서버로만 확인했습니다. Gemini는 지원하지 않습니다. 모델의 능력과 채점하는 모델에 따라 점수가 달라질 수 있습니다.",
+      "mismatch": "논문은 LongMemEval에서 메모리 점수가 대화 전체를 프롬프트에 넣었을 때보다 44.6점 높다고 보고합니다. 이 레포에는 그 벤치마크로 측정한 메모리 점수가 없습니다. 더 짧은 대화에서는 메모리로 얻는 이득이 보이지 않았습니다. 같은 질문에서 저자 코드의 점수는 87.7입니다."
+     }
+    }
+   ]
+  }
+ ]
+}
